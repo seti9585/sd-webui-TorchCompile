@@ -1,0 +1,9 @@
+# sd-webui-TorchCompile has no installable Python dependencies of its own.
+#
+# It relies on:
+#   * torch          (provided by the WebUI)
+#   * triton         (required by the Inductor backend)
+#
+# Triton is intentionally not pinned here because installation is
+# platform-specific. On Windows, Forge-derived WebUIs commonly use
+# triton-windows.
