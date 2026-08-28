@@ -63,8 +63,13 @@ class TorchCompileScript(scripts.Script):
     """
     Torch Compile Integrated.
 
-    The script runs with a high sorting priority so other extensions can finish
-    configuring the UNet before the compile wrapper is applied.
+    sorting_priority is used by ScriptRunner.setup_ui_for_section() to order
+    the accordion in the UI. It does not control the callback execution order
+    of process_batch, which is resolved by script_callbacks.sort_callbacks()
+    from extension metadata order instructions and user callback priorities.
+    The high value here is therefore an intentional UI placement choice only,
+    and this extension makes no assumption about running after other
+    extensions have finished configuring the UNet.
     """
 
     sorting_priority = 99999
